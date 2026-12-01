@@ -6,7 +6,7 @@ $ErrorActionPreference = 'Stop'
 
 $osArchitecture = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 $shellArchitecture = [System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString()
-$pythonCode = 'import json,platform,sys,sysconfig; print(json.dumps({"machine":platform.machine(),"platform":sysconfig.get_platform(),"version":sys.version.split()[0],"executable":sys.executable}))'
+$pythonCode = "import json,platform,sys,sysconfig; print(json.dumps({'machine':platform.machine(),'platform':sysconfig.get_platform(),'version':sys.version.split()[0],'executable':sys.executable}))"
 $pythonOutput = & $PythonExe -c $pythonCode
 if ($LASTEXITCODE -ne 0 -or -not $pythonOutput) {
     throw "Python 检查失败：请确认 -PythonExe 指向待验收的解释器。"

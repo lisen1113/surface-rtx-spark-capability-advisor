@@ -51,6 +51,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Parse Windows startup and acceptance scripts
         shell: powershell
         run: |
@@ -61,6 +64,9 @@ jobs:
             )
           }
           if ($errors.Count) { $errors | Format-List; exit 1 }
+      - name: Check native Windows Python architecture
+        shell: powershell
+        run: .\scripts\check-windows-architecture.ps1 -PythonExe python -RequireNativePython
 
   postgres-public:
     runs-on: ubuntu-latest
