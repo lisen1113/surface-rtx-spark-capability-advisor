@@ -26,12 +26,21 @@ function loadPage(wx) {
     openDocument(options) { preview = options; }
   });
   page.onLoad({ ticket: 'a'.repeat(20) });
+  assert.match(page.data.status, /正在下载 PDF 报告/);
   assert.equal(request.url, 'https://surfacedmp.com/api/reports/mobile-download/' + 'a'.repeat(20));
   request.success({ statusCode: 200, tempFilePath: '/tmp/report.pdf' });
   assert.equal(preview.fileType, 'pdf');
   assert.equal(preview.showMenu, true);
   preview.success();
   assert.match(page.data.status, /右上角菜单保存/);
+}
+
+{
+  let request;
+  const page = loadPage({ downloadFile(options) { request = options; } });
+  page.onLoad({ ticket: 'f'.repeat(20) });
+  request.fail({ errMsg: 'downloadFile:fail' });
+  assert.match(page.data.status, /网络连接及小程序下载域名配置/);
 }
 
 {

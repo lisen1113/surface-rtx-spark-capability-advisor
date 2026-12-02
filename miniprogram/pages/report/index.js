@@ -1,5 +1,5 @@
 Page({
-  data: { status: '正在下载受保护的 PDF 报告…' },
+  data: { status: '正在下载 PDF 报告…' },
   onLoad(options) {
     const ticket = String(options.ticket || '');
     const filename = String(options.filename || '');
@@ -26,7 +26,7 @@ Page({
           fail: () => this.setData({ status: 'PDF 已下载，但无法打开预览。请返回顾问重试。' })
         });
       },
-      fail: () => this.setData({ status: '下载失败。请检查小程序 downloadFile 合法域名是否包含 surfacedmp.com。' })
+      fail: () => this.setData({ status: '下载失败，请检查网络连接及小程序下载域名配置后重试。' })
     });
   },
   goBack() { wx.navigateBack(); }
